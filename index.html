@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dulce Tentación - Minidonitas</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;700&family=Fredoka+One&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+  <img class="logo" src="./img/logo.png" alt="Logo Dulce Tentación" />
+  <h1>Dulce Tentación </h1>
+  <div id="bienvenida">
+    <p>🍩✨ ¡Bienvenidos al rincón más dulce del internet! Aquí las mini donas no solo derriten corazones... ¡también provocan sonrisas mordisco a mordisco! 💕🎀</p>
+  </div>
+</header>
+
+<!-- Botones de navegación -->
+<div id="botones-seccion">
+  <button id="btn-login">Login</button>
+  <button id="btn-registrarse">Registrarse</button>
+  <section id="login" style="display: none;">
+    <h2>Iniciar Sesión</h2>
+    <form id="form-login" style="max-width:350px;margin:auto;">
+      <div style="margin-bottom:1rem;">
+        <label for="usuario" style="font-weight:bold;color:#d93676;">Usuario:</label><br/>
+        <input type="text" id="usuario" name="usuario" placeholder="Usuario" required />
+      </div>
+      <div style="margin-bottom:1rem;">
+        <label for="password" style="font-weight:bold;color:#d93676;">Contraseña:</label><br/>
+        <input type="password" id="password" name="password" placeholder="Contraseña" required />
+      </div>
+      <button type="submit" style="background:#a259c6;color:white;border:none;border-radius:30px;padding:0.7rem 2rem;font-weight:700;">Ingresar</button>
+      <div id="login-msg" style="margin-top:1rem;color:#d93676;"></div>
+    </form>
+  </section>
+  <section id="registro" style="display: none;">
+    <h2>Registrarse</h2>
+    <form id="form-registro" style="max-width:350px;margin:auto;">
+      <div style="margin-bottom:1rem;">
+        <label for="nombre" style="font-weight:bold;color:#d93676;">Nombre:</label><br/>
+        <input type="text" id="nombre" name="nombre" placeholder="Nombre" required />
+      </div>
+      <div style="margin-bottom:1rem;">
+        <label for="correo" style="font-weight:bold;color:#d93676;">Correo:</label><br/>
+        <input type="email" id="correo" name="correo" placeholder="Correo electrónico" required />
+      </div>
+      <div style="margin-bottom:1rem;">
+        <label for="password-reg" style="font-weight:bold;color:#d93676;">Contraseña:</label><br/>
+        <input type="password" id="password-reg" name="password" placeholder="Contraseña" required />
+      </div>
+      <button type="submit" style="background:#a259c6;color:white;border:none;border-radius:30px;padding:0.7rem 2rem;font-weight:700;">Registrarse</button>
+      <div id="registro-msg" style="margin-top:1rem;color:#d93676;"></div>
+    </form>
+  </section>
+  <button id="btn-productos">Ver Productos</button>
+  <button id="btn-carrito">Ir al Carrito</button>
+  <button id="btn-pago">Medios de Pago</button>
+  <button id="btn-redes">Redes Sociales</button>
+  <button id="btn-conocenos">Conócenos</button>
+</div>
+
+<section id="productos" style="display: none;">
+  <h2>Nuestros Productos</h2>
+  <div class="productos-grid">
+    <div class="producto" data-nombre="Minidonita Fresa x5">
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=400&q=80" alt="Minidonita Fresa" />
+      <h3>Minidonita Fresa</h3>
+      <p>$2.000 COP</p>
+      <button onclick="agregarCarrito('Minidonita Fresa x5')">Agregar</button>
+    </div>
+    <div class="producto" data-nombre="Minidonita Chocolate x5">
+      <img src="https://images.unsplash.com/photo-1519864600265-abb23847ef2c?auto=format&fit=crop&w=400&q=80" alt="Minidonita Chocolate x5" />
+      <h3>Minidonita Chocolate</h3>
+      <p>$2.000 COP</p>
+      <button onclick="agregarCarrito('Minidonita Chocolate x5')">Agregar</button>
+    </div>
+    <div class="producto" data-nombre="Minidonita Arequipe x5">
+      <img src="https://images.unsplash.com/photo-1464347744102-11db6282f854?auto=format&fit=crop&w=400&q=80" alt="Minidonita Arequipe x5" />
+      <h3>Minidonita Arequipe</h3>
+      <p>$2.000 COP</p>
+      <button onclick="agregarCarrito('Minidonita Arequipe x5')">Agregar</button>
+    </div>
+    <div class="producto" data-nombre="Minidonita Coco x5">
+      <img src="https://images.unsplash.com/photo-1502741338009-cac2772e18bc?auto=format&fit=crop&w=400&q=80" alt="Minidonita Coco x5" />
+      <h3>Minidonita Coco</h3>
+      <p>$2.000 COP</p>
+      <button onclick="agregarCarrito('Minidonita Coco x5')">Agregar</button>
+    </div>
+  </div>
+</section>
+
+<section id="carrito" style="display: none;">
+  <!-- Carrito (igual que ya tienes) -->
+   <h2><i class="fas fa-shopping-cart"></i> Carrito de Compras</h2>
+    <ul id="lista-carrito"></ul>
+    <div id="total-pedido">Total: $0 COP</div>
+
+    <div style="margin-bottom:1rem;">
+  <label for="nombre_cliente" style="font-weight:bold;color:#d93676;">Nombre:</label><br/>
+  <input type="text" id="nombre_cliente" placeholder="Tu nombre" style="padding:0.4rem; width: 90%; border-radius: 12px; border: 1px solid #ffbad7;" />
+    </div>
+    <div style="margin-bottom:1rem;">
+  <label for="direccion" style="font-weight:bold;color:#d93676;">Dirección de entrega:</label><br/>
+  <input type="text" id="direccion" placeholder="Dirección para entrega" style="padding:0.4rem; width: 90%; border-radius: 12px; border: 1px solid #ffbad7;" />
+    </div>
+
+    <div class="botones-carrito">
+      <button onclick="vaciarCarrito()">Vaciar Carrito</button>
+      <button onclick="enviarPedido()">Realizar Pedido por WhatsApp</button>
+    </div>
+</section>
+
+<section id="medios-pago" style="display: none;">
+  <!-- Medios de pago (igual que ya tienes) -->
+   <p><strong>Efectivo</strong> 💵 | <strong>Transferencia</strong> 📲 | <strong>Nequi</strong> 🟢 | <strong>Daviplata</strong> 🔵</p>
+    <div class="pago-grid">
+      <div class="pago-item">
+        <i class="fas fa-money-bill-wave"></i>
+        <span>Efectivo</span>
+      </div>
+            <div class="pago-item">
+        <i class="fas fa-money-bill-wave"></i>
+        <span>Efectivo</span>
+      </div>
+      <div class="pago-item">
+        <i class="fas fa-mobile-alt"></i>
+        <span>Transferencia</span>
+      </div>
+      <div class="pago-item">
+        <i class="fas fa-circle" style="color: #00c851;"></i>
+        <span>Nequi</span>
+      </div>
+      <div class="pago-item">
+        <i class="fas fa-circle" style="color: #33b5e5;"></i>
+        <span>Daviplata</span>
+      </div>
+    </div>
+</section>
+
+<section id="redes" style="display: none;">
+  <h2>¡Síguenos en Redes!</h2>
+  <p>Encuéntranos en tus plataformas favoritas para no perder ninguna promoción 🍩✨</p>
+  <div class="pago-grid">
+    <div class="pago-item">
+      <i class="fab fa-instagram"></i>
+      <span>Instagram</span>
+    </div>
+    <div class="pago-item">
+      <i class="fab fa-facebook"></i>
+      <span>Facebook</span>
+    </div>
+    <div class="pago-item">
+      <i class="fab fa-whatsapp"></i>
+      <span>WhatsApp</span>
+    </div>
+    <div class="pago-item">
+      <i class="fab fa-tiktok"></i>
+      <span>TikTok</span>
+    </div>
+  </div>
+</section>
+
+<section id="conocenos" style="display: none;">
+  <h2>Conócenos</h2>
+  <p>Somos Dulce Tentación, una pequeña empresa apasionada por endulzar tu día con mini donas irresistibles. Cada producto es hecho con amor y los mejores ingredientes 🥰🍩</p>
+</section>
+
+<footer>
+  <p>&copy; 2025 Dulce Tentación - Todos los derechos reservados</p>
+</footer>
+
+<script>
+  // Navegación entre secciones
+  const btnProductos = document.getElementById('btn-productos');
+  const btnCarrito = document.getElementById('btn-carrito');
+  const btnPago = document.getElementById('btn-pago');
+  const btnRedes = document.getElementById('btn-redes');
+  const btnConocenos = document.getElementById('btn-conocenos');
+  const btnLogin = document.getElementById('btn-login');
+  const btnRegistrarse = document.getElementById('btn-registrarse');
+
+  const secciones = {
+    productos: document.getElementById('productos'),
+    carrito: document.getElementById('carrito'),
+    mediosPago: document.getElementById('medios-pago'),
+    redes: document.getElementById('redes'),
+    conocenos: document.getElementById('conocenos'),
+    login: document.getElementById('login'),
+    registro: document.getElementById('registro')
+  };
+
+  function mostrarSeccion(seccion) {
+    for (const key in secciones) {
+      secciones[key].style.display = 'none';
+    }
+    secciones[seccion].style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  btnProductos.addEventListener('click', () => mostrarSeccion('productos'));
+  btnCarrito.addEventListener('click', () => mostrarSeccion('carrito'));
+  btnPago.addEventListener('click', () => mostrarSeccion('mediosPago'));
+  btnRedes.addEventListener('click', () => mostrarSeccion('redes'));
+  btnConocenos.addEventListener('click', () => mostrarSeccion('conocenos'));
+  btnLogin.addEventListener('click', () => mostrarSeccion('login'));
+  btnRegistrarse.addEventListener('click', () => mostrarSeccion('registro'));
+  // Registro de usuario
+  const formRegistro = document.getElementById('form-registro');
+  if (formRegistro) {
+    formRegistro.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const nombre = document.getElementById('nombre').value.trim();
+      const correo = document.getElementById('correo').value.trim();
+      const password = document.getElementById('password-reg').value.trim();
+      fetch('backend/register.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: `nombre=${encodeURIComponent(nombre)}&correo=${encodeURIComponent(correo)}&password=${encodeURIComponent(password)}`
+      })
+      .then(res => res.json())
+      .then(data => {
+        const msg = document.getElementById('registro-msg');
+        if (data.success) {
+          msg.textContent = data.message;
+          msg.style.color = '#4caf50';
+          formRegistro.reset();
+        } else {
+          msg.textContent = data.message || 'Error al registrar';
+          msg.style.color = '#d93676';
+        }
+      })
+      .catch(() => {
+        const msg = document.getElementById('registro-msg');
+        msg.textContent = 'Error de conexión.';
+        msg.style.color = '#d93676';
+      });
+    });
+  }
+
+  // Carrito de compras
+  let carrito = [];
+  const listaCarrito = document.getElementById('lista-carrito');
+  const totalPedido = document.getElementById('total-pedido');
+
+  function agregarCarrito(nombre) {
+    carrito.push(nombre);
+    actualizarCarrito();
+  }
+
+  function actualizarCarrito() {
+    listaCarrito.innerHTML = '';
+    let total = 0;
+    carrito.forEach(item => {
+      const li = document.createElement('li');
+      li.textContent = item;
+      listaCarrito.appendChild(li);
+      total += 2000; // precio fijo por ejemplo
+    });
+    totalPedido.textContent = `Total: $${total.toLocaleString('es-CO')} COP`;
+  }
+
+  function vaciarCarrito() {
+    carrito = [];
+    actualizarCarrito();
+  }
+
+  function enviarPedido() {
+    const nombre_cliente = document.getElementById('nombre_cliente').value.trim();
+    const direccion = document.getElementById('direccion').value.trim();
+    if (!nombre_cliente || !direccion || carrito.length === 0) {
+      alert('Por favor completa tu nombre, dirección y agrega productos al carrito.');
+      return;
+    }
+    // Enviar al backend
+    fetch('backend/add_pedido.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        nombre_cliente,
+        direccion,
+        productos: carrito,
+        total: carrito.length * 2000
+      })
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.success) {
+        alert('¡Pedido realizado con éxito!');
+        vaciarCarrito();
+      } else {
+        alert('Error al realizar el pedido: ' + (data.error || '')); 
+      }
+    })
+    .catch(() => alert('Error de conexión con el servidor.'));
+  }
+  // Login
+  const formLogin = document.getElementById('form-login');
+  if (formLogin) {
+    formLogin.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const usuario = document.getElementById('usuario').value.trim();
+      const password = document.getElementById('password').value.trim();
+      fetch('backend/login.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ usuario, password })
+      })
+      .then(res => res.json())
+      .then(data => {
+        const msg = document.getElementById('login-msg');
+        if (data.success) {
+          msg.textContent = '¡Bienvenido, ' + data.usuario + '!';
+          msg.style.color = '#4caf50';
+        } else {
+          msg.textContent = data.error || 'Error de login';
+          msg.style.color = '#d93676';
+        }
+      })
+      .catch(() => {
+        const msg = document.getElementById('login-msg');
+        msg.textContent = 'Error de conexión.';
+        msg.style.color = '#d93676';
+      });
+    });
+  }
+</script>
+
+</body>
+</html>
